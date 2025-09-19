@@ -22,6 +22,7 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          soft: "hsl(var(--primary-soft))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -47,6 +48,12 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        therapy: {
+          mint: "hsl(var(--therapy-mint))",
+          lavender: "hsl(var(--therapy-lavender))",
+          peach: "hsl(var(--therapy-peach))",
+          sky: "hsl(var(--therapy-sky))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -62,6 +69,18 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      backgroundImage: {
+        "gradient-calm": "var(--gradient-calm)",
+        "gradient-support": "var(--gradient-support)",
+        "gradient-hero": "var(--gradient-hero)",
+      },
+      boxShadow: {
+        gentle: "var(--shadow-gentle)",
+        card: "var(--shadow-card)",
+      },
+      transitionTimingFunction: {
+        gentle: "var(--transition-gentle)",
       },
       keyframes: {
         "accordion-down": {
@@ -80,10 +99,28 @@ export default {
             height: "0",
           },
         },
+        "gentle-pulse": {
+          "0%, 100%": {
+            opacity: "1",
+          },
+          "50%": {
+            opacity: "0.8",
+          },
+        },
+        "gentle-float": {
+          "0%, 100%": {
+            transform: "translateY(0px)",
+          },
+          "50%": {
+            transform: "translateY(-4px)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "gentle-pulse": "gentle-pulse 3s ease-in-out infinite",
+        "gentle-float": "gentle-float 4s ease-in-out infinite",
       },
     },
   },

@@ -1,12 +1,31 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import Navigation from "@/components/Navigation";
+import Hero from "@/components/Hero";
+import ChatInterface from "@/components/ChatInterface";
+import Resources from "@/components/Resources";
 
 const Index = () => {
+  const [currentSection, setCurrentSection] = useState<'hero' | 'chat' | 'resources'>('hero');
+
+  const renderCurrentSection = () => {
+    switch (currentSection) {
+      case 'hero':
+        return <Hero />;
+      case 'chat':
+        return <ChatInterface />;
+      case 'resources':
+        return <Resources />;
+      default:
+        return <Hero />;
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Navigation onSectionChange={setCurrentSection} currentSection={currentSection} />
+      <main className="pt-16">
+        {renderCurrentSection()}
+      </main>
     </div>
   );
 };

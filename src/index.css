@@ -2,41 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+/* Mental Wellness Design System - Calming and empathetic colors for youth support
 All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Base colors - soft, calming palette */
+    --background: 120 20% 98%;
+    --foreground: 200 15% 15%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Card colors */
+    --card: 120 25% 99%;
+    --card-foreground: 200 15% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* Popover colors */
+    --popover: 120 25% 99%;
+    --popover-foreground: 200 15% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary - calming sage green for trust and growth */
+    --primary: 145 35% 45%;
+    --primary-foreground: 120 25% 99%;
+    --primary-soft: 145 25% 92%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary - warm, supportive blue */
+    --secondary: 210 40% 88%;
+    --secondary-foreground: 210 80% 25%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted colors */
+    --muted: 150 15% 94%;
+    --muted-foreground: 200 15% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent - gentle purple for highlights */
+    --accent: 260 35% 85%;
+    --accent-foreground: 260 60% 25%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Therapeutic colors */
+    --therapy-mint: 160 40% 88%;
+    --therapy-lavender: 270 30% 90%;
+    --therapy-peach: 25 45% 92%;
+    --therapy-sky: 200 40% 90%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Destructive - soft red for sensitive content */
+    --destructive: 0 65% 70%;
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.5rem;
+    /* Borders and inputs */
+    --border: 150 20% 88%;
+    --input: 150 15% 92%;
+    --ring: 145 35% 45%;
+
+    /* Gradients for wellness themes */
+    --gradient-calm: linear-gradient(135deg, hsl(var(--therapy-mint)), hsl(var(--therapy-sky)));
+    --gradient-support: linear-gradient(135deg, hsl(var(--primary-soft)), hsl(var(--therapy-lavender)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    
+    /* Shadows for depth and comfort */
+    --shadow-gentle: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+    --shadow-card: 0 2px 12px -2px hsl(var(--primary) / 0.08);
+    
+    /* Animations */
+    --transition-gentle: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
