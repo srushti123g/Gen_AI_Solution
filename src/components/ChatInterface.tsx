@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { Send, Bot, User, Heart } from "lucide-react";
+import { Send, Bot, User, Heart, Key, Settings } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface Message {
   id: number;
@@ -22,6 +23,77 @@ const ChatInterface = () => {
   ]);
   const [newMessage, setNewMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [apiKey, setApiKey] = useState("");
+  const [showApiKeyInput, setShowApiKeyInput] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const savedApiKey = localStorage.getItem('gemini-api-key');
+    if (savedApiKey) {
+      setApiKey(savedApiKey);
+    } else {
+      setShowApiKeyInput(true);
+    }
+  }, []);
+
+  const saveApiKey = () => {
+    if (apiKey.trim()) {
+      localStorage.setItem('gemini-api-key', apiKey.trim());
+      setShowApiKeyInput(false);
+      toast({
+        title: "API Key Saved",
+        description: "Your Gemini API key has been saved securely in your browser.",
+      });
+    }
+  };
+
+  const callGeminiAPI = async (userMessage: string) => {
+    if (!apiKey) {
+      toast({
+        title: "API Key Required",
+        description: "Please configure your Gemini API key first.",
+        variant: "destructive",
+      });
+      return "I need your Gemini API key to provide personalized responses. Please click the settings button to configure it.";
+    }
+
+    try {
+      const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=' + apiKey, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `You are a compassionate AI mental health companion for Indian youth. Respond with empathy, understanding, and culturally sensitive guidance. Keep responses supportive and under 150 words. User message: "${userMessage}"`
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.7,
+            topK: 40,
+            topP: 0.95,
+            maxOutputTokens: 200,
+          }
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to get response from Gemini API');
+      }
+
+      const data = await response.json();
+      return data.candidates[0].content.parts[0].text;
+    } catch (error) {
+      console.error('Error calling Gemini API:', error);
+      toast({
+        title: "API Error",
+        description: "Failed to get response from Gemini API. Please check your API key.",
+        variant: "destructive",
+      });
+      return "I'm having trouble connecting right now. Please try again in a moment.";
+    }
+  };
 
   const handleSendMessage = async () => {
     if (!newMessage.trim()) return;
@@ -37,26 +109,20 @@ const ChatInterface = () => {
     setNewMessage("");
     setIsTyping(true);
 
-    // Simulate AI response (in real implementation, this would call the AI API)
-    setTimeout(() => {
-      const aiResponses = [
-        "I hear you, and thank you for sharing that with me. Your feelings are completely valid. Can you tell me more about what's been weighing on your mind?",
-        "It takes courage to talk about what you're going through. You're not alone in this. What kind of support would feel most helpful to you right now?",
-        "I understand that this might be difficult to discuss. Remember, there's no rush - we can take this conversation at whatever pace feels comfortable for you.",
-        "That sounds really challenging. It's completely normal to feel overwhelmed sometimes. Have you been able to talk to anyone else about how you're feeling?",
-        "Thank you for trusting me with this. Your mental health matters, and seeking support shows real strength. What would help you feel a bit better today?"
-      ];
+    // Call Gemini API for AI response
+    setTimeout(async () => {
+      const aiResponse = await callGeminiAPI(newMessage);
       
       const aiMessage: Message = {
         id: messages.length + 2,
-        text: aiResponses[Math.floor(Math.random() * aiResponses.length)],
+        text: aiResponse,
         sender: 'ai',
         timestamp: new Date()
       };
 
       setMessages(prev => [...prev, aiMessage]);
       setIsTyping(false);
-    }, 1500);
+    }, 500);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -73,8 +139,40 @@ const ChatInterface = () => {
           <div className="inline-flex items-center gap-3 bg-card/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-gentle border border-border/20">
             <Heart className="w-5 h-5 text-primary" />
             <span className="text-sm font-medium text-muted-foreground">Confidential Mental Wellness Chat</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowApiKeyInput(true)}
+              className="ml-2"
+            >
+              <Settings className="w-4 h-4" />
+            </Button>
           </div>
         </div>
+
+        {showApiKeyInput && (
+          <Card className="mb-6 p-4 bg-card/95 backdrop-blur-sm shadow-gentle border border-border/20">
+            <div className="flex items-center gap-2 mb-3">
+              <Key className="w-4 h-4 text-primary" />
+              <h3 className="font-medium text-sm">Configure Gemini API Key</h3>
+            </div>
+            <div className="flex gap-2">
+              <Input
+                type="password"
+                placeholder="Enter your Gemini API key"
+                value={apiKey}
+                onChange={(e) => setApiKey(e.target.value)}
+                className="flex-1"
+              />
+              <Button onClick={saveApiKey} variant="therapy" size="sm">
+                Save
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground mt-2">
+              Your API key is stored locally in your browser and never shared. Get your free key from Google AI Studio.
+            </p>
+          </Card>
+        )}
 
         <Card className="bg-card/95 backdrop-blur-sm shadow-gentle border border-border/20 h-[600px] flex flex-col">
           {/* Chat Messages */}
