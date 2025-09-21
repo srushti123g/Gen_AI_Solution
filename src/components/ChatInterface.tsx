@@ -67,7 +67,8 @@ const ChatInterface = () => {
     }
 
     try {
-      const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=' + apiKey, {
+      console.log('Making API call to Gemini...');
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -83,24 +84,62 @@ const ChatInterface = () => {
             topK: 40,
             topP: 0.95,
             maxOutputTokens: 200,
-          }
+          },
+          safetySettings: [
+            {
+              category: "HARM_CATEGORY_HARASSMENT",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            },
+            {
+              category: "HARM_CATEGORY_HATE_SPEECH", 
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            }
+          ]
         })
       });
 
+      console.log('Response status:', response.status);
+      
       if (!response.ok) {
-        throw new Error('Failed to get response from Gemini API');
+        const errorText = await response.text();
+        console.error('API Error Response:', errorText);
+        
+        if (response.status === 400) {
+          toast({
+            title: "Invalid API Key",
+            description: "Your API key appears to be invalid. Please check it and try again.",
+            variant: "destructive",
+          });
+          return "There seems to be an issue with the API key. Please check your configuration.";
+        } else if (response.status === 429) {
+          toast({
+            title: "Rate Limited",
+            description: "Too many requests. Please wait a moment and try again.",
+            variant: "destructive",
+          });
+          return "I'm receiving too many requests right now. Please wait a moment and try again.";
+        }
+        
+        throw new Error(`API Error: ${response.status} - ${errorText}`);
       }
 
       const data = await response.json();
-      return data.candidates[0].content.parts[0].text;
+      console.log('API Response:', data);
+      
+      if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+        return data.candidates[0].content.parts[0].text;
+      } else {
+        console.error('Unexpected API response structure:', data);
+        return "I received an unexpected response. Please try again.";
+      }
     } catch (error) {
       console.error('Error calling Gemini API:', error);
       toast({
-        title: "API Error",
-        description: "Failed to get response from Gemini API. Please check your API key.",
+        title: "Connection Error",
+        description: "Unable to connect to the AI service. Please check your internet connection.",
         variant: "destructive",
       });
-      return "I'm having trouble connecting right now. Please try again in a moment.";
+      return "I'm having trouble connecting right now. Please check your internet connection and try again.";
     }
   };
 
