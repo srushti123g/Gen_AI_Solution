@@ -37,12 +37,21 @@ const ChatInterface = () => {
   }, []);
 
   const saveApiKey = () => {
+    console.log('saveApiKey called, apiKey:', apiKey);
     if (apiKey.trim()) {
       localStorage.setItem('gemini-api-key', apiKey.trim());
       setShowApiKeyInput(false);
       toast({
         title: "API Key Saved",
         description: "Your Gemini API key has been saved securely in your browser.",
+      });
+      console.log('API key saved successfully');
+    } else {
+      console.log('API key is empty');
+      toast({
+        title: "Invalid API Key",
+        description: "Please enter a valid API key.",
+        variant: "destructive",
       });
     }
   };
