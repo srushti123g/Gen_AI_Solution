@@ -1,8 +1,10 @@
-# MindSpace: AI-Powered Mental Wellness Companion for Indian Youth
+# Arogya
+: AI-Powered Mental Wellness Companion for Indian Youth
 
 ## Executive Summary
 
-**Project Title:** MindSpace - Confidential AI Mental Health Support Platform  
+**Project Title:** Arogya
+ - Confidential AI Mental Health Support Platform  
 **Category:** Healthcare & Mental Wellness  
 **Target Audience:** Indian Youth (Ages 16-25)  
 **Technology Stack:** React, TypeScript, Google Gemini AI, Tailwind CSS
@@ -19,9 +21,11 @@ Mental health among Indian youth faces a critical crisis:
 
 The COVID-19 pandemic has further intensified these challenges, with a 25% increase in anxiety and depression globally, particularly affecting young adults navigating academic pressure, career uncertainty, and social isolation.
 
-## Our Solution: MindSpace
+## Our Solution: Arogya
 
-MindSpace is a **confidential, AI-powered mental wellness companion** specifically designed for Indian youth. It provides:
+
+Arogya
+ is a **confidential, AI-powered mental wellness companion** specifically designed for Indian youth. It provides:
 
 ### Core Features
 1. **24/7 AI Chat Support** - Immediate, empathetic responses using Google Gemini AI
@@ -140,7 +144,8 @@ A 3-minute showcase video demonstrating:
 
 ## Innovation & Differentiation
 
-### What Makes MindSpace Unique
+### What Makes Arogya
+ Unique
 1. **Cultural Intelligence**: First AI mental health platform designed specifically for Indian youth
 2. **Privacy-First Design**: No account creation or data collection required
 3. **Crisis-Aware AI**: Intelligent detection and escalation of serious mental health concerns
@@ -156,7 +161,8 @@ A 3-minute showcase video demonstrating:
 
 ## Call to Action
 
-MindSpace represents a paradigm shift in mental healthcare accessibility for Indian youth. By leveraging cutting-edge AI technology with deep cultural understanding, we can:
+Arogya
+ represents a paradigm shift in mental healthcare accessibility for Indian youth. By leveraging cutting-edge AI technology with deep cultural understanding, we can:
 
 - **Save Lives**: Provide immediate support during mental health crises
 - **Break Barriers**: Eliminate stigma through anonymous, judgment-free support
@@ -167,4 +173,5 @@ MindSpace represents a paradigm shift in mental healthcare accessibility for Ind
 
 ---
 
-*MindSpace - Where technology meets empathy to support the mental wellness of India's future.*
+*Arogya
+ - Where technology meets empathy to support the mental wellness of India's future.*

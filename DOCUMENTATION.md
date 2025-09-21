@@ -1,4 +1,4 @@
-# MindSpace - Technical Documentation
+# Arogya - Technical Documentation
 
 ## Table of Contents
 1. [Project Overview](#project-overview)
@@ -13,7 +13,7 @@
 
 ## Project Overview
 
-MindSpace is a mental wellness platform designed specifically for Indian youth, providing confidential AI-powered support through Google's Gemini API. The application focuses on cultural sensitivity, privacy, and accessibility.
+Arogya is a mental wellness platform designed specifically for Indian youth, providing confidential AI-powered support through Google's Gemini API. The application focuses on cultural sensitivity, privacy, and accessibility.
 
 ### Key Technologies
 - **Frontend**: React 18 with TypeScript
@@ -77,7 +77,7 @@ src/
 1. **Clone the Repository**
    ```bash
    git clone [repository-url]
-   cd mindspace
+   cd Arogya
    ```
 
 2. **Install Dependencies**

@@ -1,18 +1,18 @@
-# MindSpace User Guide
+# Arogya User Guide
 
-## Welcome to MindSpace 🌱
+## Welcome to Arogya 🌱
 
 Your safe space for mental wellness and confidential support.
 
 ## Getting Started
 
-### 1. Accessing MindSpace
-- Visit the MindSpace website
+### 1. Accessing Arogya
+- Visit the Arogya website
 - No registration or account creation required
 - Works on any device (phone, tablet, computer)
 
 ### 2. First Time Setup
-1. **Read the Welcome Message** - Understand what MindSpace offers
+1. **Read the Welcome Message** - Understand what Arogya offers
 2. **Explore Sections** - Browse Hero, Chat, and Resources
 3. **Set Up Chat** - When ready, configure your AI companion
 
@@ -26,7 +26,7 @@ Your safe space for mental wellness and confidential support.
    - Sign in with your Google account
    - Create a new API key (it's free!)
    - Copy the key
-3. **Enter Your Key** in MindSpace
+3. **Enter Your Key** in Arogya
    - Paste your API key in the settings
    - Click "Save API Key"
    - Your key is stored securely on your device only
@@ -58,14 +58,14 @@ Your safe space for mental wellness and confidential support.
 
 ### Important to Remember
 
-#### What MindSpace IS:
+#### What Arogya IS:
 ✅ A supportive companion for everyday mental wellness  
 ✅ Available 24/7 when you need someone to talk to  
 ✅ Completely confidential and anonymous  
 ✅ Helpful for stress, anxiety, and emotional support  
 ✅ A bridge to professional resources when needed  
 
-#### What MindSpace IS NOT:
+#### What Arogya IS NOT:
 ❌ A replacement for professional therapy or counseling  
 ❌ Medical advice or diagnosis  
 ❌ Emergency crisis intervention  
@@ -97,7 +97,7 @@ If you're in crisis or having thoughts of self-harm:
 - **Anonymous Usage** - We don't track or identify users
 
 ### Best Practices
-- Use MindSpace in a private, safe environment
+- Use Arogya in a private, safe environment
 - Don't share your API key with others
 - If using a shared device, clear browser data afterward
 - Remember that AI conversations aren't 100% private from Google
@@ -122,11 +122,11 @@ If you're in crisis or having thoughts of self-harm:
 
 ## Frequently Asked Questions
 
-### Is MindSpace really free?
+### Is Arogya really free?
 Yes! The platform is free to use. You only need a free Google API key, which gives you generous usage limits at no cost.
 
 ### Will my parents/family know I'm using this?
-No, MindSpace is completely anonymous. We don't collect any personal information or contact details.
+No, Arogya is completely anonymous. We don't collect any personal information or contact details.
 
 ### Can the AI replace a therapist?
 No, while helpful for daily support, the AI cannot replace professional therapy for serious mental health conditions.
@@ -155,19 +155,19 @@ This ensures your conversations remain private and gives you full control over y
 - Remember it's okay to stop chatting anytime
 
 ### Complementing Professional Help
-- Use MindSpace between therapy sessions
+- Use Arogya between therapy sessions
 - Practice coping skills learned in therapy
 - Prepare topics to discuss with your therapist
 - Use it for ongoing emotional support
 
 ## Support & Feedback
 
-While MindSpace doesn't have customer support (to protect anonymity), you can:
+While Arogya doesn't have customer support (to protect anonymity), you can:
 - Check the documentation for technical issues
 - Review the user guide for usage questions
 - Consult the resource section for mental health information
 
-Remember: **You're not alone.** Taking care of your mental health is a sign of strength, not weakness. MindSpace is here to support you on your wellness journey.
+Remember: **You're not alone.** Taking care of your mental health is a sign of strength, not weakness. Arogya is here to support you on your wellness journey.
 
 ---
 

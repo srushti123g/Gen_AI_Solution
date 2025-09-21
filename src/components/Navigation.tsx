@@ -25,7 +25,7 @@ const Navigation = ({ onSectionChange, currentSection }: NavigationProps) => {
             <div className="w-10 h-10 bg-gradient-hero rounded-xl flex items-center justify-center">
               <Heart className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="text-xl font-bold text-foreground">MindSpace</span>
+            <span className="text-xl font-bold text-foreground">Arogya</span>
           </div>
 
           {/* Desktop Navigation */}
